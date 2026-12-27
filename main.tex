@@ -1,0 +1,1227 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=0.96in,bottom=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Successive tunnelling and incompleteness in long-range three-body scattering},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Yafaev's Problem 9 and the strict decay threshold for bound-cluster scattering}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ac}{\mathrm{ac}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\skip\footins}{14pt plus 2pt minus 1pt}
+\setlength{\parindent}{1.35em}
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=5000
+\raggedbottom
+
+\title{Successive tunnelling and incompleteness\\in long-range three-body scattering}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For every \(0<\mu<\sqrt3-1\) and every particle dimension \(d\ge1\), we construct a three-body
+Hamiltonian with smooth even pair potentials of slowest decay order \(\mu\). For a suitable
+choice of long-range phases, all conventional channel wave operators exist. For each time
+direction, the orthogonal complement of the closed span of their ranges contains a reducing
+absolutely continuous subspace with
+nonzero spectral projection in every open positive energy interval. Two particles separate on a
+scale \(t^\delta\), with \(1/2<\delta<1\), while the third recedes linearly. Its force moves a
+packet through successive resonances of a fixed sequence of wells. We control the transfer uniformly
+on a ball of external velocities. This gives negative answers to both questions in Yafaev's
+Problem~9. At \(\mu=\sqrt3-1\) we prove a conditional convergence result for a driven pair equation.
+\end{abstract}
+
+\section{Which scattering states do the usual channels miss?}\label{sec:1}
+
+If two particles have the same asymptotic velocity, must they form a bound pair? In the usual
+three-body channel description, a bound pair stays tight in its relative coordinate. In complete
+breakup, the coincidence of two velocities has probability zero. A state in which the pair separates
+to infinity at a sublinear rate would escape both descriptions. The question is whether a sum of
+time-independent pair potentials can sustain such a state.
+
+Write \(V\in\mathcal V_\mu\) if \(V\) is real and smooth on \(\R^d\) and
+\begin{equation}\label{eq:1}
+ |\partial^\gamma V(q)|\le C_\gamma\langle q\rangle^{-\mu-|\gamma|}
+ \quad\text{for every multi-index }\gamma,\qquad
+ \langle q\rangle=(1+|q|^2)^{1/2}.
+\end{equation}
+Yafaev constructed an additional channel in one dimension for \(0<\mu<1/2\), already with absolutely
+continuous spectrum throughout the positive half-line \cite{Y96,Y98}. His internal length scale is
+\(t^{(1+\mu)/3}\). In \cite[Problem~9, p.~94]{Y98} he asked whether ordinary modified channels are
+complete for \(1/2\le\mu<\sqrt3-1\), and whether completeness holds in dimension three throughout
+\(0<\mu<\sqrt3-1\). We answer both questions by constructing examples with an internal length scale
+growing faster than \(t^{1/2}\).
+
+\subsection{Channels and main result}
+
+We remove the centre of mass and use masses \(1,1,2/3\). Our coordinates are
+\[
+ Y=q_1-q_2=(y,z)\in\R\times\R^{d-1},\qquad X=q_3-(q_1+q_2)/2.
+\]
+The Hilbert space is \(L^2(\R_X^d\times\R_Y^d)\). For a pair partition \(a\), use mass-scaled Jacobi
+coordinates \(x,r\) for the external and internal motions. The channel space is
+\(L^2(\R^d_x)\otimes\mathcal H_{\rm pp}(h_a)\), where \(h_a\) is the pair Hamiltonian. For a
+normalized eigenvector \(h_a\phi=E\phi\) the comparison packet is
+\[
+ U_a(t)(f\otimes\phi)=e^{-itE}\phi(r)\,
+ \mathcal F_x^{-1}\big(e^{-iS_a(t,p)}\widehat f(p)\big)(x).
+\]
+For breakup, \(x=(X,Y)\) and only the external factor occurs, on \(L^2(\R^{2d})\). The real momentum
+phases include the free phase and have \(t^{-1}\nabla_pS_a\to2p\) locally uniformly away from
+intercluster collision planes. We give an explicit choice in Section~\ref{sec:11}. Write
+\[
+ W_a^\pm=\operatorname*{s-lim}_{t\to\pm\infty}e^{itH}U_a(t),\qquad
+ \mathcal R_\pm=\overline{\operatorname{span}}\{\Ran W_a^\pm:a\text{ a channel partition}\}.
+\]
+Asymptotic completeness asks whether \(\mathcal R_\pm=\mathcal H_{\ac}(H)\).
+
+\begin{theorem}\label{thm:main}
+Let \(d\ge1\) and \(0<\mu<\sqrt3-1\). There are even pair potentials in \(\mathcal V_\mu\), just two
+of them nonzero, whose slowest decay order is exactly \(\mu\). For a choice of long-range comparison
+phases all the \(W_a^\pm\) exist as isometries with mutually orthogonal ranges for each sign. For
+each sign there is a reducing subspace
+\[
+ \mathcal K_\pm\subset \mathcal H_{\ac}(H)\cap\mathcal R_\pm^\perp,\qquad
+ \mathbf{1}_J(H)\mathcal K_\pm\ne\{0\}
+ \quad\text{for every nonempty open interval }J\subset(0,\infty).
+\]
+There is a unit vector \(u\in\mathcal K_+\) for which \(e^{-itH}u\) assigns probability tending to
+one as \(t\to+\infty\) to
+\begin{equation}\label{eq:2}
+ ct^{1/\tau}\le y\le Ct^{1/\tau},\qquad |z|\le c_0 y,\qquad X/t\in I,
+\end{equation}
+where \(\max\{\mu,1/2\}<1/\tau<1\), \(c,C,c_0>0\), and \(I\) is a small closed ball about the first
+unit vector. Complex conjugation gives the incoming statement.
+\end{theorem}
+
+The spectral assertion is for one Hamiltonian at the prescribed \(d,\mu\). The spaces for the two
+signs may differ. The exclusion argument uses only tightness and the limiting velocity laws,
+including those of the position-space comparisons in \cite[eq.~(9)]{Y98}. Existence is asserted for
+the phases we construct. The possible exhaustion of the spectrum by an enlarged family of channels
+\cite[Problem~10]{Y98} remains a separate question.
+
+\subsection{Two decay orders and the threshold}
+
+The construction allows independent orders \(\alpha\) for pair \(12\) and \(\nu\) for pair \(23\).
+\begin{proposition}\label{prop:orders}
+Suppose
+\[
+ 0<\alpha<2,\qquad \tfrac12<\nu<1/(1+\alpha/2).
+\]
+The conclusions of Theorem~\ref{thm:main} hold with \(\mu=\min(\alpha,\nu)\), with exact orders
+\(\alpha,\nu\) for the two interactions and
+\[
+ \nu<1/\tau=\frac{1+3\nu}{4+\alpha/2}<\frac{1}{1+\alpha/2}.
+\]
+\end{proposition}
+Taking \(\alpha=\nu=\mu\) gives the theorem above \(1/2\). For \(0<\mu\le1/2\) take \(\alpha=\mu\),
+\(\nu=2/3\), so that \(\nu(1+\alpha/2)\le5/6\).
+
+The upper end of the window has a dynamical meaning. Enss \cite{Enss} established a sufficient decay
+condition for three bodies, and Dereziński \cite{D93} treated general \(N\). One estimate underlying
+this threshold compares the force on a slow cluster with its possible size. On the scale
+\(t^{2/(2+\alpha)}\), a force of order \(t^{-1-\nu}\) gives an integrable product when
+\(\nu>2/(2+\alpha)\) \cite[p.~272]{DG}. For equal orders this is \(\mu>\sqrt3-1\). At equality the
+corresponding power is \(t^{-1}\). The weighted integral hypothesis in \cite[Theorem~6.15.1]{DG}
+does not follow from the bare symbol estimate there.
+
+Our examples use the interval between the two bounds in Proposition~\ref{prop:orders}. A force
+acting over a distance \(t^{1/\tau}\) can accumulate a large relative phase, yet a wave in a well of
+that length still has time to traverse it. Sections~\ref{sec:2}--\ref{sec:5} construct one fixed
+sequence of wells and derive the coupling from the exact Cauchy data.
+Sections~\ref{sec:6}--\ref{sec:7} follow the lowest vector of a finite matrix through each crossing.
+A transverse oscillator confines the packet inside a cone, where angular cutoffs preserve the symbol
+estimates. Simply extending a one-dimensional potential constantly in the transverse directions
+would violate \eqref{eq:1}. Sections~\ref{sec:8}--\ref{sec:11} pass to the autonomous evolution and
+compare its spectral subspaces. Section~\ref{sec:12} treats the critical exponent separately.
+
+\section{Scales and Hamiltonian}\label{sec:2}
+
+Fix \(\alpha,\nu\) as in Proposition~\ref{prop:orders}. Suppose the third particle is at distance
+\(T\) and the pair at separation \(R\). The energy difference due to the force is of order
+\(RT^{-1-\nu}\). For \(T=R^\tau\) denote this by \(R^{-a}\). We want the difference to be small on
+the well traversal time \(R^\sigma\), yet large on the time \(T\) available for transfer. Thus we
+need \(\sigma<a<\tau\). To allocate the remaining powers between tunnelling, transverse confinement
+and error estimates, set
+\[
+ \begin{aligned}
+ \sigma&=1+\alpha/2,& h&=\frac{1-\nu\sigma}{1+3\nu},& \kappa&=h/12,\\
+ \tau&=\sigma+36\kappa,& a&=\sigma+24\kappa,& b&=25\kappa,\qquad \ell=\sigma+32\kappa .
+ \end{aligned}
+\]
+Then
+\begin{equation}\label{eq:3}
+ \tau(1+\nu)=a+1,\qquad 1-\nu\tau=h,\qquad
+ 1<\sigma<a<\ell<\tau<2.
+\end{equation}
+Indeed \(\tau=(\sigma+3)/(1+3\nu)<2\) since \(\sigma<2\) and \(\nu>1/2\), and \(\kappa>0\) since
+\(\nu\sigma<1\). Throughout the proof \(R_j=2^j,\ T_j=R_j^\tau\), starting at a sufficiently large
+fixed index. On stage \(n\), \(R=R_n\) and \(t\asymp R^\tau\). Write \(A\lesssim_* B\) for \(A\le
+C(1+\log R)^C B\), and \(\asymp_*\) for the two inequalities. The subscript in \(O_*\) allows the
+same loss, and in \(\gtrsim_*\) it allows the reciprocal logarithmic factor. All estimates are
+uniform for indices within any fixed distance of \(n\), with constants allowed to depend on that
+distance and on \(\alpha,\nu,d\). All negative powers of \(R\) with these logarithmic losses are
+summable over \(n\).
+
+Use units with \(\hbar=1\) and masses \(1,1,2/3\). Both reduced masses equal \(1/2\). The Hamiltonian is
+\begin{equation}\label{eq:4}
+ H=-\Delta_X-\Delta_Y+V(Y)+U(X+Y/2)
+\end{equation}
+with \(V=V_{12}\), \(U=V_{23}\) since \(X+Y/2=q_3-q_2\), and \(V_{13}=0\). Choose a smooth even
+\(U\) equal to \(-2 X_1^{-\nu}/\nu\) in a cone about the positive first axis for large \(|X|\),
+reflected in the opposite cone. Smooth angular and radial cutoffs give \(U\in\mathcal V_\nu\). Take
+\(I\) inside the cone with a positive angular margin. For \(|Y|=o(t)\) the segment from \(tv\) to
+\(tv+Y/2\) then stays in the region where \(U\) depends only on its first coordinate. Thus for
+\(X=tv,\ v\in I\),
+\begin{equation}\label{eq:5}
+ U(X+Y/2)=U(tv)+F(t,v)y+O(t^{-2-\nu}y^2),\qquad F(t,v)=(tv_1)^{-1-\nu}.
+\end{equation}
+The pair potential on a tube \(y\gg1,\ |z|\le c_0y\) will be
+\begin{equation}\label{eq:6}
+ V(Y)=V_0(y)+w(y)+p(y)|z|^2,\qquad p(y)=y^{-2\ell}.
+\end{equation}
+We multiply this expression by a smooth angular cutoff supported in \(|z|\le2c_0y\), equal to one on
+the stated tube, and reflect through the origin. Use a smooth even continuation near the origin.
+Before applying the angular cutoff we have on its support
+\[
+ |\partial_y^i\partial_z^\gamma(y^{-2\ell}|z|^2)|
+ \le C_{i,\gamma}y^{2-2\ell-i-|\gamma|}.
+\]
+Each derivative of the cutoff contributes an inverse radius. Since \(2\ell>2+\alpha\), the
+transverse term belongs to \(\mathcal V_\alpha\). We prove the estimates for the longitudinal terms
+below. The resulting potentials are bounded, so \(H\) is self-adjoint on \(H^2\).
+
+Inside a well of length comparable with \(R\) the momentum is of order \(R^{-\alpha/2}\). The
+traversal time is \(R^\sigma\). We tune one standing wave in each well. A barrier with off-diagonal
+boundary coefficient of order \(R^{-b}\) couples adjacent waves at order
+\(R^{-\sigma-b}=R^{-a-\kappa}\), up to logarithms. Their diagonal energies, including the tilt
+\(Fy\), are of order \(R^{-a}\). In time units \(R^\tau\) the diagonal has size \(R^{12\kappa}\),
+the hopping has size \(R^{11\kappa}\), and the transverse oscillator has size \(R^{4\kappa}\). These
+three powers leave room for direct error estimates.
+
+\section{Tuning the transmission through a barrier}\label{sec:3}
+
+A small transmission coefficient is useful only if the forcing needed to match the neighbouring
+wells can also be controlled. We choose the boundary coordinates so that the two inputs are
+independent and the inverse with zero inputs has no loss proportional to the reciprocal of the
+transmission coefficient.
+
+Fix \(\rho=1/10\). In the barrier \(B_j=[(1-\rho)R_j,(1+\rho)R_j]\), set, temporarily writing \(r=R_j\),
+\begin{equation}\label{eq:7}
+ V_0(y)=r^{-\sigma}\lambda_j-r^{-2\sigma}(y-r)^2,\qquad 1\le\lambda_j\le C\log r.
+\end{equation}
+At either edge record the Cauchy vector
+\[
+ Q(u)=(P_{\rm e}^{1/2}u,P_{\rm e}^{-1/2}\partial_{\rm out}u),\qquad P_{\rm e}=\rho r^{1-\sigma},
+\]
+with derivative pointing out of the barrier into the well. This convention is used on both sides of
+each junction. Choose an oriented orthonormal basis \((e_j,s_j)\) in these two real coordinates.
+Write \(Q=A e_j+B s_j\). Here \(B\) as a scalar is a boundary coordinate. Subscripts \(-,+\) denote
+the left and right edges.
+
+\begin{lemma}[Barrier transmission]\label{lem:barrier} One can choose \(\lambda_j,e_j,s_j\) so that
+every solution of \(L_0 u=0,\ L_0=-\partial_y^2+V_0\), on this barrier is uniquely parametrized by
+\(A_-,A_+\), with
+\begin{equation}\label{eq:8}
+ B_-=\theta_j A_+,\qquad B_+=\theta_j A_-,\qquad \theta_j=-r^{-b}.
+\end{equation}
+Let \(u_-,u_+\) be the solutions for the two unit coordinate choices. Then
+\begin{equation}\label{eq:9}
+ \|u_\pm\|_2\lesssim_* r^{\sigma/2},\qquad
+ \int_{B_j}|u_-u_+|\,dy\lesssim_* r^{\sigma-b}.
+\end{equation}
+On the half opposite its unit input, \(\|u_\pm\|_2^2\lesssim_* r^{\sigma-b}\).
+For \(L_0 v=g\) with \(A_-=A_+=0\) there is a unique solution and
+\begin{equation}\label{eq:10}
+ \|v\|_2\lesssim_* r^\sigma\|g\|_2,\qquad
+ |B_-|+|B_+|\lesssim_* r^{\sigma/2}\|g\|_2.
+\end{equation}
+\end{lemma}
+\begin{proof} In \(\xi=(y-r)r^{-\sigma/2}\), the equation becomes
+\[
+ -u''+(\lambda-\xi^2)u=0,\qquad |\xi|\le \Xi=\rho r^{1-\sigma/2}.
+\]
+On the right the physical edge vector is \(r^{-\sigma/4}\) times \((\sqrt \Xi u,u'/\sqrt \Xi)\).
+First use just the latter scaled vector. Let \(E,O\) have data \((1,0),(0,1)\) at zero. Their right
+edge determinant is one. Put \(m=\sqrt\lambda,\ M=\sqrt{2\lambda+2}\).
+
+We detail the transfer estimates used here. Between \(M\) and \(\Xi\) use
+\(k=(\xi^2-\lambda)^{1/2}\), \(dq=k\,d\xi,\ Z=\sqrt k\,u\). Then
+\[
+ Z_{qq}+Z=\left(\frac{k''}{2k^3}-\frac{3(k')^2}{4k^4}\right) Z.
+\]
+The integral of the absolute value of the coefficient against \(dq\) is bounded uniformly, since
+\(k\asymp\xi,\ |k'|\le C,\ |k''|\le C/\xi\). Gronwall in the rotating frame bounds the transfer and
+its inverse in \((\sqrt{\xi}u,u'/\sqrt{\xi})\). From \(\sqrt{\lambda+1}\) to \(M\), the energy
+\(u'^2+k^2u^2\) is increasing and grows by at most the ratio of the endpoint \(k^2\)'s, by
+differentiating it. The remaining interval down to \(m\) has length at most one and bounded
+coefficient. Thus the map from \(m\) to the scaled edge and its inverse cost at most a polynomial in
+\(1+\lambda\). A solution with unit scaled edge data satisfies
+\begin{equation}\label{eq:11}
+ |u(\xi)|\le C(1+\lambda)^C(1+\xi)^{-1/2}\qquad (m\le\xi\le \Xi).
+\end{equation}
+
+On \([0,m]\) both \(E,O\) are nonnegative, increasing and convex. On \([0,m/2]\) the equation has
+\(u''\ge(3\lambda/4)u\), so both data norms at \(m\) are at least
+\(c(1+\lambda)^{-C}\exp(c\lambda)\), by comparison with constant-coefficient solutions. At
+\(\lambda=1\) their edge norms are uniformly bounded above. The oriented angle
+\(\vartheta\in(0,\pi)\) of the two right edge vectors has sine equal to the reciprocal product of
+their norms. For large \(\lambda\) it is the small angle. Indeed at \(m\) the two positive data
+vectors make an acute angle with exponentially small sine. The unit vectors are exponentially close
+there, and the transfer and inverse cost only polynomial factors. Consequently \(\tan(\vartheta/2)\)
+has a uniform positive lower bound at \(\lambda=1\) and is below \(r^{-b}\) at \(C\log r\) for large
+enough fixed \(C\). Continuity supplies equality at some \(\lambda_j\).
+
+Take the internal bisector \(e_j\) and its positive quarter-turn \(s_j\). Divide the even and odd
+solutions by their positive right \(A\) coordinates in scaled units, obtaining \(E_0,O_0\) with edge
+vectors \(e_j+\theta_j s_j,e_j-\theta_j s_j\). At the left edge the even vector is unchanged and the
+odd vector reversed. Addition and subtraction now give \eqref{eq:8}. The two scaled solutions with
+unit inputs on the right half are \((E_0\pm O_0)/2\). On the left half the roles interchange.
+
+By \eqref{eq:11} and monotonicity, their individual squared integrals in \(\xi\) are at most
+polylogarithmic. On \([m,\Xi]\) the difference \(E_0-O_0\) satisfies \eqref{eq:11} with an extra
+factor \(2|\theta_j|\). On \([0,m]\) we claim
+\[
+ |E_0^2-O_0^2|\lesssim_*|\theta_j|.
+\]
+For \(0<x\le m\) call the larger function at \(x\) \(f\) and the other \(g\). Integrating
+\((g/f)'=W(f,g)/f^2\) from \(x\) to \(m\), and using monotonicity of \(f\), gives
+\[
+ |f(x)^2-g(x)^2|
+ \le 2 f(m)|f(m)-g(m)|+2m|W(f,g)|.
+\]
+The Wronskian has absolute value \(2|\theta_j|\). Continuity handles zero. This proves the claim and
+the absolute product bound. The opposite-side square has the same bound since
+\((E_0-O_0)^2\le|E_0^2-O_0^2|\) in the forbidden part. Restoring the physical amplitude
+\(r^{\sigma/4}\) and length \(r^{\sigma/2}\) proves \eqref{eq:9}.
+
+For \eqref{eq:10} split into even and odd half-interval problems. The solution \(f=E_0\) or \(O_0\)
+at the inner endpoint and the solution \(v_0\) with right edge vector \(s_j\) have Wronskian one.
+The Green kernel up to sign is \(f(x)v_0(y)\) for \(0\le x\le y\le \Xi\), extended symmetrically. If
+\(y\le m\), reduction of order gives
+\[
+ |f(x)v_0(y)|\le |f(m)v_0(m)|+m,
+\]
+because \(f(x)f(y)\int_y^m f^{-2}\le m\). In all other cases \eqref{eq:11} and monotonicity apply.
+Hence the kernel is bounded by a polylogarithmic factor times \(((1+x)(1+y))^{-1/2}\). Its
+Hilbert--Schmidt norm is at most polylogarithmic. Restoring the operator factor \(r^\sigma\) proves
+the norm estimate. Green's formula against \(u_\pm\) gives the edge estimate directly. This also
+proves uniqueness. \end{proof}
+
+\section{Fixing every well in one potential}\label{sec:4}
+
+Write \(\mathcal W_j\) for the intervening well between \(B_j\) and \(B_{j+1}\). Extend \eqref{eq:7}
+a short fixed fraction of \(R_j\) into the neighbouring wells at each end. On \(\mathcal W_j\), with
+\(r=R_j\), interpolate smoothly to a negative plateau and include one adjustable negative bump on
+that plateau. More explicitly in \(y/r\) coordinates take a smooth convex interpolation of the two
+extended end formulae and \(-r^{-\alpha}\), with disjoint end cutoffs and a nonempty central
+interval of constant value. Subtract \(\eta r^{-\alpha}\chi(y/r)\), \(0\le\eta\le1\), for a fixed
+nonnegative, nonzero smooth \(\chi\) supported inside the central interval. All scaled profiles
+\[
+ k_\eta(u)^2=-r^\alpha V_0(ru)
+\]
+on the well are bounded above and below by positive constants and have uniform derivative bounds.
+This uses \(2-2\sigma=-\alpha\), \(\sigma>\alpha\). The height \(O(r^{-\sigma}\log r)\) is
+\(o(r^{-\alpha})\). The scaled quadratic and the interpolations have uniformly bounded derivatives
+of every fixed order after multiplication by \(r^\alpha\). They agree on neighbourhoods of all
+junctions. This gives \eqref{eq:1} of order \(\alpha\) in the longitudinal variable.
+
+There is a choice \(\eta_j\) making the homogeneous solution \(f_j\) with left data \(e_j\) have
+right data \(d_j e_{j+1}\), with \(c\le|d_j|\le C\). The orientation of the right derivative is
+reversed relative to the increasing coordinate. To see the tuning, use \(dq=k_\eta(u)\,du\) and
+\(Z=\sqrt{k_\eta}f_j\) on the fixed scaled interval. The equation is \(Z_{qq}+N^2Z=G Z\),
+\(N=r^{1-\alpha/2}\), \(|G|\le C\), by the same differentiation as in Section~\ref{sec:3}. The
+transfer of \((Z,Z_q/N)\) is a rotation through angle of magnitude \(N\int k_\eta\) plus an operator
+error \(O(N^{-1})\), by variation of constants. Edge transformations are independent of \(\eta\).
+Apart from the common scalar \(r^{\alpha/4}\) they and their inverses are bounded. The angle varies
+continuously through an interval of length at least \(cN\), since \(\partial_\eta
+k_\eta=\chi/(2k_\eta)\) and the integral increases by a fixed amount. After the common scaling is
+removed, the amplitude of the leading sinusoidal determinant is bounded below by uniform
+invertibility. At opposite extrema its signs survive the \(O(N^{-1})\) error. The determinant
+against the required right line therefore takes opposite signs and has a zero. Uniform transfer in
+both directions gives the bounds on \(d_j\). No adjustment in one well changes another.
+
+The same rotation estimate gives
+\begin{equation}\label{eq:12}
+ |f_j|\le C r^{\alpha/4},\quad |f'_j|\le C r^{-\alpha/4},\quad
+ \int_{\mathcal W_j} |f_j|^2\,dy\asymp r^\sigma.
+\end{equation}
+The integral estimate holds also on each fixed positive-length subinterval in the scaled interior.
+Indeed the leading oscillation has amplitude comparable to \(r^{\alpha/4}\) in \(Z\), and the
+integral of its squared cosine in \(q\) is half the interval length up to \(O(1/N)\). For \(L_0
+f=g\) on a well, with initial vector of norm \(D_0\) at either edge, these transfer bounds and the
+unit Wronskian formula give
+\begin{equation}\label{eq:13}
+ |Q_{\rm other}|\le C(D_0+r^{\sigma/2}\|g\|_2),\qquad
+ \|f\|_2\le Cr^{\sigma/2}(D_0+r^{\sigma/2}\|g\|_2).
+\end{equation}
+For instance the forcing integrals in a normalized homogeneous basis are pairings with functions of
+norm \(O(r^{\sigma/2})\).
+
+Extend \(f_j\) by \eqref{eq:8} to the two adjacent barriers, with \(A=1,d_j\) at the two well edges
+and zero \(A\) at the remote edges. Extend by zero elsewhere. Call this piecewise function
+\(F_j^0\), set \(N_j=\|F_j^0\|_2\), and \(\phi_j=F_j^0/N_j\). At this step we regard the columns
+only as \(L^2\) functions. They solve the zero equation inside each piece. Their \(A\)'s match, but
+the \(B\)'s need a correction. Equations \eqref{eq:9} and \eqref{eq:12} imply
+\begin{equation}\label{eq:14}
+ N_j\asymp_* R_j^{\sigma/2},\quad
+ \int|\phi_j\phi_{j+1}|\lesssim_* R_j^{-b}.
+\end{equation}
+Other distinct pairs have disjoint interiors. Write \(\Phi c=\sum_j c_j\phi_j\) for finitely
+supported coefficients. Define
+\[
+ m_j=\int y|\phi_j|^2,\qquad p_j=\int p(y)|\phi_j|^2,\qquad
+ \Delta_j=m_{j+1}-m_j.
+\]
+We have \(p_j\asymp R_j^{-2\ell}\) and
+\begin{equation}\label{eq:15}
+ m_j\asymp R_j,\qquad \Delta_j\asymp_* R_j,\qquad \Delta_j>0.
+\end{equation}
+Indeed the mass outside \([R_j,R_{j+1}]\) is \(\lesssim_*R_j^{-b}\) by the opposite-half estimate. A
+fixed middle subinterval carries at least an inverse power of \(1+\log R_j\) by \eqref{eq:12}. The
+mean is therefore inside both endpoints by at least \(cR_j/(1+\log R_j)^C\) for large \(j\).
+
+Set
+\[
+ F_j^*=R_j^{-(a+1)},\qquad
+ E_j=\sum_{i\ge j} F_i^* \Delta_i .
+\]
+These positive energies are \(O(R_j^{-a})\), and adjacent tilted energies obey the exact identity
+\begin{equation}\label{eq:16}
+ (E_{j+1}+Fm_{j+1})-(E_j+Fm_j)=(F-F_j^*)\Delta_j.
+\end{equation}
+Choose \(w\) supported on the union of the middle well intervals by putting there a fixed scaled
+nonnegative smooth bump multiplied by the scalar making \(\int w|\phi_j|^2=E_j\). Its denominator is
+bounded below by an inverse logarithmic power by \eqref{eq:12}. Thus \(w^{(k)}=O_*(R_j^{-a-k})\),
+which suffices for \eqref{eq:1} of order \(\alpha\). This finishes the definition of the static
+potentials. All estimates below use the same choices at every time.
+
+\section{From a tridiagonal matrix to domain vectors}\label{sec:5}
+
+The columns of \(\Phi\) can be paired in \(L^2\), but applying the differential operator to their
+jumps would give singular boundary terms. We first identify the matrix that cancels the leading
+jumps, then solve for a correction on both sides of each edge.
+
+For later use put \(Z=|z|^2\), \(D_F=w+Fy+pZ\), and use a real symmetric tridiagonal matrix \(M(F,Z)\) with
+\begin{equation}\label{eq:17}
+ M_{jj}=E_j+Fm_j+p_j Z,\qquad M_{j,j+1}=M_{j+1,j}=J_j
+      =\frac{\theta_{j+1}d_j}{N_j N_{j+1}} .
+\end{equation}
+Rephasing the real basis successively by signs makes all off-diagonals negative. We use the original
+phases in proving the next lemma, then make this one fixed change of basis in the matrix and all
+maps. In particular \(|J_j|\asymp_* R_j^{-a-\kappa}\).
+
+\begin{lemma}[Matching the Cauchy data]\label{lem:lift} On columns within any fixed index distance
+of \(n\), put \(F=R^{-a-1}f,\ Z=R^\ell q\). There is a map \(P(F,Z)\) into compactly supported
+\(H^2\) functions of \(y\), affine in \(f,q\), such that
+\begin{equation}\label{eq:18}
+ \begin{split}
+ \|(P-\Phi)c\|_2&\lesssim_* R^{-24\kappa}\|c\|,\\
+ \|[(L_0+D_F)P-PM]c\|_2&\lesssim_* R^{-a-24\kappa}\|c\|.
+ \end{split}
+\end{equation}
+These estimates hold coefficient by coefficient in \(f,q\) (the second polynomial has degree at most
+two). The matrix on the right is the full tridiagonal matrix, including rows just outside the input
+block. Each column is supported within a bounded number of cells of its index.
+
+\end{lemma}
+\begin{proof} It suffices to work with bounded inputs \(f,q\) and unit coefficients \(c\), since
+interpolation on a fixed rectangle bounds every coefficient of a polynomial of degree at most two.
+We start far enough along the chain to include all neighbouring cells used below. All relevant cells
+have size comparable to \(R\). Put
+\[
+ g=\Phi M c-D_F\Phi c,\qquad \|g\|_2\lesssim_*R^{-a}.
+\]
+For bilinear pairings of the real basis with complex \(g\) use \(\int \phi_j g\). By \eqref{eq:14},
+exact cancellation on the diagonal and the disjoint support of the well bumps,
+\begin{equation}\label{eq:19}
+ \int \phi_j g=J_{j-1}c_{j-1}+J_j c_{j+1}+O_*(R^{-a-b}).
+\end{equation}
+For example, the contribution of \(\Phi Mc\) is \((Mc)_j\) up to \(O_*(R^{-b}\|Mc\|)\). The diagonal
+pairing with \(D_F\Phi c\) is precisely \((E_j+Fm_j+p_j Z)c_j\), and all other pairings are bounded
+using \eqref{eq:14} with the supremum of the multiplier on the overlap. This includes indices
+neighbouring the support. All data left outside the finite neighbourhood are zero.
+
+We construct the correction to \(\Phi c\) in three steps.
+
+\smallskip
+\noindent\emph{Particular solutions.} On each barrier solve \(L_0 v=g\) with both \(A=0\), and
+denote its output coordinates by \(B^p\). On each well solve \(L_0 v=g\) with left \(A=0\) and left
+\(B=B^p+\theta A_{\rm opp}^0\), where \(A_{\rm opp}^0\) is the opposite input of \(\Phi c\) on that
+barrier. By \eqref{eq:10}, \eqref{eq:13} and \(|\theta A_{\rm opp}^0|\lesssim_* R^{-b-\sigma/2}\),
+the correction has norm \(\lesssim_*R^{\sigma-a}\) and all its edge data are
+\(\lesssim_*R^{\sigma/2-a}\).
+
+\smallskip
+\noindent\emph{Signed boundary terms.} The right \(B\) in well \(j\) differs from \(B^p+\theta
+A_{\rm opp}^0\) there by \(O_*(R^{\sigma/2-a-b})\). Here is the matching calculation. On \([l,r]\)
+the integrated boundary expression is
+\([-\phi_j v'+\phi_j'v]_l^r\). In the coordinates with derivative pointing into the well, the
+rescaling and the frame rotation both have determinant one. On a well, Green's formula against
+\(\phi_j\) gives the sum of \(A^j B_v\) at its two edges, where \(A^j=1/N_j,d_j/N_j\). On the
+adjacent barriers the sign is negative, and the particular correction has zero \(A\). At the remote
+edges \(A^{\phi_j}=A^v=0\), so those determinants vanish even when \(B^{\phi_j}\ne0\). Thus
+\[
+ \int\phi_j g=\sum_{\text{two edges}} A^j(B_v^{\rm well}-B^p).
+\]
+Replacing the two differences by \(\theta A_{\rm opp}^0\) gives
+\[
+ \frac{\theta_jd_{j-1}}{N_jN_{j-1}}\,c_{j-1}
+ +\frac{d_j\theta_{j+1}}{N_jN_{j+1}}\,c_{j+1},
+\]
+exactly the two hopping terms in \eqref{eq:19}. The left difference is already correct. Dividing the
+error by \(d_j/N_j\) gives the stated right mismatch. Now add homogeneous barrier solutions to match
+both \(A\)'s of the well corrections. Their norm is \(\lesssim_*R^{\sigma-a}\) by \eqref{eq:9}. By
+\eqref{eq:8} this changes the \(B\)'s only by \(O_*(R^{\sigma/2-a-b})\). All remaining mismatches
+are of this last order in \(B\) alone.
+
+\smallskip
+\noindent\emph{Final correction.} On the well side of every junction, add a homogeneous solution
+with the required \(B\) correction and \(A=0\) at that edge, multiplied by a smooth cutoff equal to
+one near that edge and zero before the middle of the well. Use a fixed scaled cutoff, with
+derivatives \(O(R^{-k})\). For edge magnitude \(D_1\), \eqref{eq:12} and the transfer estimate bound
+the norm by \(CR^{\sigma/2}D_1\) and the commutator with \(-\partial_y^2\) by
+\[
+ C(R^{-1/2-\alpha/4}+R^{-3/2+\alpha/4})D_1\le CR^{-\sigma/2}D_1 .
+\]
+This costs \(O_*(R^{-a-b})\) in the equation.
+
+The resulting \(Pc\) has both values and first derivatives matched, including the zero extension, so
+is in \(H^2\). We have \(L_0Pc=g+O_{L^2,*}(R^{-a-b})\) and \(\|(P-\Phi)c\|\lesssim_*R^{\sigma-a}\).
+Replacing the leading \(\Phi\)'s in the terms \(D_F\Phi,\Phi M\) by \(P\) costs
+\(O_*(R^{\sigma-2a})\). This proves \eqref{eq:18} since \(a-\sigma=24\kappa<b\). The construction
+uses local linear operations and fixed homogeneous solutions, and so also proves the support and
+polynomial assertions. \end{proof}
+
+The factor \(R^{-24\kappa}\) in the first line of \eqref{eq:18} by itself would be insufficient as
+an estimate of the equation error. The second line gains the full factor \(R^{-a}\). This is why we
+matched both Cauchy data.
+
+\section{A uniformly controlled crossing}\label{sec:6}
+
+As the force falls past \(F_n^*\), the smaller of the two central diagonal entries moves from \(n\)
+to \(n+1\) by \eqref{eq:16}. We now isolate this transition from the other wells. All spectral gaps
+below refer to a finite matrix.
+
+Let
+\[
+ I_n^t=[2^{-\tau/2}T_n,\,2^{\tau/2}T_n],\qquad
+ s=t/T_n,\quad v=X/t,\quad f=(s v_1)^{-1-\nu}.
+\]
+The consecutive time intervals meet at endpoints. At \(v_1=1\) the extreme values of \(f\) are
+\(2^{\pm(a+1)/2}\) by \eqref{eq:3}. Choose \(I\) so small that throughout each stage
+\(2^{-(a+1)}<f<2^{a+1}\) with fixed margins, and \(f>1+c\) at the left endpoint, \(f<1-c\) at the
+right. In particular \(F=R^{-a-1}f\).
+
+Take \(K=12\) and the block \(\mathcal J_n=[n-K,n+1+K]\cap\mathbb Z\). In the fixed sign convention
+of \eqref{eq:17} set
+\[
+ \mathsf{B}=R^a M(F,0)|_{\mathcal J_n},\qquad C=\operatorname{diag}_{j\in\mathcal J_n}(R^{2\ell}p_j).
+\]
+Use the compression with both outer links removed. \(C\) lies between two positive constant
+multiples of the identity. The lowest eigenvalue \(\lambda\) of \(\mathsf{B}\) is simple. Let
+\(u_0\) be its real positive unit vector, \(\Pi=u_0u_0^t\), and \(S\) the inverse of
+\(\mathsf{B}-\lambda\) on the orthogonal complement, extended by zero on \(u_0\).
+
+Here and below \(\partial\) counts derivatives in \(s,v\) in any order. For orders up to four we
+have uniformly throughout the stage
+\begin{equation}\label{eq:20}
+ \begin{split}
+ \|\mathsf{B}\|+\|\partial^r \mathsf{B}\|&\lesssim_*1,\quad
+ \operatorname{gap}(\lambda)\gtrsim_* R^{-\kappa},\\
+ \|\partial^r u_0\|&\lesssim_* R^{r\kappa},\qquad
+ \|\partial^r S\|\lesssim_* R^{(r+1)\kappa},\\
+ |\partial^r\lambda|&\lesssim_* R^{(r-1)\kappa}\quad (r\ge1).
+ \end{split}
+\end{equation}
+At the left and right endpoints \(u_0\) is within \(O_*(R^{-\kappa})\) of the coordinate vector at
+\(n,n+1\), respectively.
+
+To prove this, all nonzero off-diagonal entries have magnitude \(\asymp_*R^{-\kappa}\). By
+\eqref{eq:15}--\eqref{eq:16} the diagonal decreases up to \(n\) and increases after \(n+1\), with
+each of those steps at least an inverse logarithmic power. At the stage endpoints the same holds for
+the central step in the required direction. The lowest eigenvalue is at most the lowest diagonal by
+the coordinate test. The outside block, excluding \(n,n+1\), is separated above this minimum by an
+inverse logarithmic power, by the row sum bound. Positivity and simplicity follow by applying the
+elementary Perron theorem to a sufficiently large scalar minus the matrix. The endpoint assertion
+follows by solving on the complement of the minimizing coordinate.
+
+For the gap, let \(\lambda_-\le\lambda_+\) be the eigenvalues of the central \(2\times 2\) block.
+Their separation is at least \(2R^a|J_n|\). The coupling to the outside has norm
+\(O_*(R^{-\kappa})\). If the outside block is bounded below by \(m_0+g_0\), where \(m_0\) is the
+minimum diagonal and \(g_0\gtrsim_*1\), Cauchy's inequality bounds the full matrix below by the
+direct sum of the central block minus \(O_*(R^{-2\kappa})I\) and \((m_0+g_0/2)I\) on the outside.
+The min--max principle and \(\lambda\le\lambda_-\le m_0\) give, with \(V_c\) the coupling to the
+outside,
+\[
+ \lambda_2(\mathsf B)-\lambda\ge
+ \min\{\lambda_+-\lambda_--2\|V_c\|^2/g_0,\ m_0+g_0/2-\lambda_-\}
+ \gtrsim_* R^{-\kappa}.
+\]
+Differentiating the simple eigenprojection by a resolvent circle of radius half the gap at the point
+under consideration gives the bounds for \(u_0\). For \(S\) use the regular part of
+\((\mathsf{B}-\lambda-\zeta)^{-1}\) at \(\zeta=0\), extracting the constant coefficient on the same
+circle. Alternatively differentiate \((\mathsf{B}-\lambda)S=1-\Pi,\ S\Pi=0\). The eigenvalue
+derivative is \(u_0^t(\partial \mathsf{B})u_0\). These identities give \eqref{eq:20} by induction.
+
+We will also use spatial decay in the index. Put \(d_j^*=\operatorname{dist}(j,\{n,n+1\})\). Then
+\begin{equation}\label{eq:21}
+ |(u_0)_j|\lesssim_*R^{-\kappa d_j^*},\qquad
+ |(\partial u_0)_j|\lesssim_*R^\kappa R^{-\kappa d_j^*}.
+\end{equation}
+In fact the outside inverse of \(\mathsf{B}-\lambda\) has entries \(O_*(R^{-\kappa|i-j|})\) there.
+Expand in the off-diagonal part about the invertible outside diagonal. A path requires at least
+\(|i-j|\) links and the remaining series is geometric. The same proof works for a derivative of this
+inverse, using the bounded derivatives of the diagonal. The outside equation with the two central
+entries as boundary data now gives \eqref{eq:21}. More generally, solving
+\((\mathsf{B}-\lambda)x=y_0\) where the central components of \(x\) are bounded by \(A\) and
+\(|(y_0)_j|\lesssim_* A R^{-\kappa d_j^*}\) gives \(|x_j|\lesssim_* A R^{-\kappa d_j^*}\). This
+holds also for entries in a fixed normed space, by the same finite sums.
+
+\section{Transfer through a crossing with transverse confinement}\label{sec:7}
+
+The transverse frequency changes as the mass passes from one well to the next. Freezing that
+frequency would leave a derivative of the Gaussian in the equation. We correct this derivative
+within the lowest matrix eigenspace and use the reduced inverse for the perpendicular error.
+
+Scale \(z=R^{\ell/2}\zeta\) by the unitary dilation \((\mathcal D_R
+g)(z)=R^{-(d-1)\ell/4}g(R^{-\ell/2}z)\). In the \(s\) variable the compressed matrix evolution with
+transverse kinetic energy has generator
+\begin{equation}\label{eq:22}
+ L \mathsf{B}+D\mathcal C,\qquad
+ L=R^{12\kappa},\quad D=R^{4\kappa},\qquad
+ \mathcal C=-\Delta_\zeta+C|\zeta|^2.
+\end{equation}
+Indeed \(T_n R^{-a}=L,\ T_nR^{-\ell}=D\). With \(m=d-1\), put
+\[
+ c_* =u_0^t C u_0,\quad \omega=\sqrt{c_*},\quad e=m\omega,\quad
+ G=(\omega/\pi)^{m/4}\exp(-\omega|\zeta|^2/2).
+\]
+The scalar oscillator \(\mathcal C_*=-\Delta_\zeta+c_*|\zeta|^2\) satisfies
+\begin{equation}\label{eq:23}
+ (\mathcal C_*-e)G=0,\qquad
+ (\mathcal C_*-e)G_s=4\omega G_s.
+\end{equation}
+The second identity follows from \(G_s=\omega_s(m/(4\omega)-|\zeta|^2/2)G\). In dimension one take
+\(G=1,\ e=0,\ G_s=0\) and omit the transverse variable.
+
+After removing the scalar dynamical phase, define the amplitude by
+\begin{equation}\label{eq:24}
+ \begin{split}
+ G_1&=\frac{i}{4D\omega}G_s,\qquad H_g=G+G_1,\\
+ \chi&=L^{-1}S\left[i(u_0)_s H_g-D(C-c_* I)u_0|\zeta|^2 H_g\right],\\
+ A&=u_0 H_g+\chi .
+ \end{split}
+\end{equation}
+The argument of \(S\) is perpendicular to \(u_0\), by reality and normalization. In all estimates on
+this amplitude one may take any fixed Schwartz seminorm in \(\zeta\), since the functions are
+polynomials of bounded degree times Gaussians with frequencies in a compact subset of
+\((0,\infty)\). From \eqref{eq:20}, for \(0\le r\le2\),
+\begin{equation}\label{eq:25}
+ \|\partial^r G\|\lesssim_*R^{r\kappa},\quad
+ \|\partial^r G_1\|\lesssim_* R^{(r-3)\kappa},\quad
+ \|\partial^r\chi\|\lesssim_* R^{(r-7)\kappa},\quad
+ \|\partial^r A\|\lesssim_* R^{r\kappa}.
+\end{equation}
+For example \(S\) costs \(R^\kappa\), and the bracket in \eqref{eq:24} costs \(R^{4\kappa}\). Denote
+the residual by \(\mathcal E\). Substitution gives
+\begin{equation}\label{eq:26}
+ \begin{split}
+ \mathcal E&=(i\partial_s-L(\mathsf{B}-\lambda)-D(\mathcal C-e))A\\
+   &=i u_0(G_1)_s+i\chi_s-D(\mathcal C-e)\chi,\\
+ \|\mathcal E\|&\lesssim_* R^{-2\kappa}.
+ \end{split}
+\end{equation}
+The three terms have respective bounds \(O_*(R^{-2\kappa})\), \(O_*(R^{-6\kappa})\) and
+\(O_*(R^{-3\kappa})\). Indeed \eqref{eq:23} cancels \(iG_s\), and the remaining perpendicular part
+is cancelled by \(L(\mathsf{B}-\lambda)\chi\). In the original tridiagonal equation there are also
+two omitted links. By \eqref{eq:21} and its inhomogeneous version applied to \eqref{eq:24},
+\(\|\chi_j\|\lesssim_* R^{-7\kappa}R^{-\kappa d_j^*}\). Therefore restoring both links after
+extending \(A\) by zero costs
+\begin{equation}\label{eq:27}
+ O_*(L R^{-\kappa}R^{-K\kappa})=O_*(R^{-\kappa}).
+\end{equation}
+Thus the loss through the outer links is summable over the stages.
+
+Return to the longitudinal equation by defining, at fixed \(s,v\),
+\[
+ W_n(s,v;y,z)=P(F,|z|^2)\mathcal D_R A(s,v;\cdot).
+\]
+Let \(\Lambda_n=L\lambda+D e\). Then
+\begin{equation}\label{eq:28}
+ \big\|[\,i\partial_s+\Lambda_n
+       -T_n(L_0+w+Fy+p|z|^2-\Delta_z)\,] W_n\big\|_{L^2_Y}
+ \lesssim_* R^{-\kappa}.
+\end{equation}
+To verify it, lift \eqref{eq:26}--\eqref{eq:27} by \(P\). In \eqref{eq:18} the variable \(q\)
+becomes \(|\zeta|^2\), and all polynomial factors are harmless by \eqref{eq:25}. The lifted equation
+error of \eqref{eq:18} costs \(O_*(T_nR^{-a-24\kappa})=O_*(R^{-12\kappa})\). The derivative \(P_s\)
+costs \(O_*(R^{-24\kappa})\) since \(\Phi\) is fixed. The commutator with \(-T_n\Delta_z\) costs
+\(O_*(D R^{-24\kappa})\) by the polynomial version of \eqref{eq:18} and the dilation. Indeed the two
+differentiated terms in scaled variables involve \(\Delta_\zeta P\) and \(2\nabla_\zeta
+P\cdot\nabla_\zeta\), and only \(P-\Phi\) contributes. These bounds give \eqref{eq:28}. They also
+show
+\begin{equation}\label{eq:29}
+ \|W_n\|_2=1+O_*(R^{-3\kappa}),\qquad
+ \|\partial^r W_n\|_{L^2_Y}\lesssim_* R^{r\kappa}\quad (r=1,2).
+\end{equation}
+For the norm estimate use \eqref{eq:14}, \eqref{eq:18}, \eqref{eq:24}. The packet is supported in
+\(cR\le y\le CR\). Its mass and any fixed polynomially weighted norm outside \(|z|\le c_0 y\) are
+smaller than any inverse power of \(R\), since the Gaussian gives a factor \(\exp(-cR^{2-\ell})\)
+and \(\ell<2\). Here and below the constants \(c,C\) can absorb the fixed block size.
+
+At the right endpoint of stage \(n\) the packet differs in norm by \(O_*(R^{-\kappa})\) from
+\begin{equation}\label{eq:30}
+ \phi_{n+1}(y)\left(\frac{\sqrt{p_{n+1}}}{\pi}\right)^{m/4}
+                  \exp(-\sqrt{p_{n+1}}\,|z|^2/2),
+\end{equation}
+in the fixed sign convention. In fact \(u_0\) differs from the coordinate vector by
+\(O_*(R^{-\kappa})\), and \(c_*\) differs from \(R^{2\ell}p_{n+1}\) by that order. The normalized
+Gaussian depends smoothly in \(L^2\) on frequency in the fixed scaled compact interval. Undoing the
+dilation gives exactly \eqref{eq:30} for that coordinate. At the left endpoint of stage \(n+1\) the
+reference \eqref{eq:30} is identical, even though its scaled frequency has changed. All estimates
+are uniform in \(v\).
+
+\section{A scattering state for the autonomous Hamiltonian}\label{sec:8}
+
+A single prescribed velocity has measure zero in the external velocity space. To obtain a Hilbert
+space vector we superpose velocities and estimate the external kinetic energy, including its action
+on all phases accumulated during earlier crossings.
+
+Choose \(g\in C_c^\infty(\operatorname{int} I)\) with \(\int|g|^2=1\). Fix a large initial stage and
+its left endpoint \(t_0\). Define the phase continuously in time, with \(v\) held fixed in all
+integrals,
+\begin{equation}\label{eq:31}
+ \Theta(t,v)=\int_{t_0}^t U(rv)\,dr+
+ \int_{t_0}^t T_{n(r)}^{-1}
+        \Lambda_{n(r)}(r/T_{n(r)},v)\,dr,
+\end{equation}
+where \(n(r)\) is the stage of \(r\). Put
+\begin{equation}\label{eq:32}
+ \Psi(t,X,Y)=t^{-d/2}\exp(i|X|^2/(4t))\,
+           g(v)\exp(-i\Theta(t,v))\, W_n(t/T_n,v;Y),\qquad v=X/t.
+\end{equation}
+At the dividing times use the right-hand convention. Equations \eqref{eq:29}--\eqref{eq:30} give
+\(\|\Psi(t)\|\to1\) and a summable series of jump norms. On each open stage these are vectors of
+\(H^2\), differentiable in \(L^2\), by the construction in Section~\ref{sec:5}, the smooth
+finite-dimensional amplitudes, and the Gaussian estimates. For fixed \(t\) there are only finitely
+many junctions on the support.
+
+We claim
+\begin{equation}\label{eq:33}
+ \sum_n\int_{I_n^t}\|(i\partial_t-H)\Psi(t)\|_2\,dt<\infty.
+\end{equation}
+The transformation \(a(v)\mapsto t^{-d/2}\exp(i|X|^2/(4t))a(X/t)\) is unitary. Conjugating
+\(i\partial_t+\Delta_X\) gives exactly \(i\partial_t|_v+t^{-2}\Delta_v\). The time derivative of the
+phase in \eqref{eq:31} cancels \(U(tv)\) and supplies \(\Lambda_n/T_n\) in \eqref{eq:28}. Thus the
+integral from \eqref{eq:28} on one stage is \(O_*(R^{-\kappa})\). Replacing the tube potential with
+the true \(V\) costs a rapidly decreasing error by \eqref{eq:29} and the Gaussian bound. Formula
+\eqref{eq:5} applies on the tube for all large stages, since \(R/T_n\to0\). Its remainder integrated
+over a stage is
+\[
+ O(T_n^{-1-\nu}R^2)=O(R^{1-a}).
+\]
+Off the tube the Gaussian again controls the error, using boundedness of \(U\).
+
+For the external Laplacian it is essential to include the accumulated phases. From \eqref{eq:20},
+\eqref{eq:23} and the geometric sum over stages,
+\begin{equation}\label{eq:34}
+ \|\partial_v\Theta\|_\infty\lesssim_*t^{1-\nu}+R^{12\kappa},\qquad
+ \|\partial_v^2\Theta\|_\infty\lesssim_*t^{1-\nu}+R^{13\kappa}.
+\end{equation}
+The second derivative of \(D e\) costs at most \(O_*(R^{6\kappa})\). Consequently \eqref{eq:29}
+gives the following bound for the integral of the remaining term on this stage,
+\[
+ \int_{I_n^t}t^{-2}
+ \|\Delta_v(g e^{-i\Theta}W_n)\|_{L^2_{v,Y}}\,dt
+ \lesssim_* T_n^{1-2\nu}+R^{24\kappa-\tau}.
+\]
+Both powers are strictly negative in \(R\), by \(\nu>1/2\) and \(24\kappa-\tau=-\sigma-12\kappa\).
+This proves \eqref{eq:33}.
+
+On every smooth stage the norm of the derivative of \(e^{itH}\Psi(t)\) is the integrand of
+\eqref{eq:33}. Including the jumps, the total variation on a late tail tends to zero. Hence
+\begin{equation}\label{eq:35}
+ u=\lim_{t\to\infty}e^{itH}\Psi(t),\qquad
+ \|u\|=1,\qquad \|e^{-itH}u-\Psi(t)\|\to0.
+\end{equation}
+In particular \eqref{eq:2} holds.
+
+We identify the spectral measure of the limiting state directly. For fixed real \(r\), in \(L^2_{X,Y}\),
+\begin{equation}\label{eq:36}
+ \Psi(t+r)-e^{-ir|X/t|^2/4}\Psi(t)\longrightarrow0.
+\end{equation}
+Indeed the free quadratic phases differ by \(-r|X/t|^2/4+O_r(t^{-1})\) on the support. The velocity
+argument changes by \(O_r(t^{-1})\). Equation \eqref{eq:34} bounds the resulting phase change by
+\(O_{r,*}(t^{-\nu}+R^{12\kappa-\tau})\). The fixed-velocity phase change has the same bound by
+\eqref{eq:31}. Changes in \(W_n\) are \(O_{r,*}(R^\kappa/T_n)\) by \eqref{eq:29}, plus
+\(O_*(R^{-\kappa})\) if a stage boundary intervenes. The dilation prefactor and the smooth cutoff
+have vanishing errors as well. This proves \eqref{eq:36}. With the inner product linear in the
+second slot, \eqref{eq:35}--\eqref{eq:36} imply
+\[
+ \langle u,e^{-irH}u\rangle=\int_I e^{-ir|v|^2/4}|g(v)|^2\,dv.
+\]
+The measure on the right is the pushforward of \(|g|^2dv\) by \(|v|^2/4\), absolutely continuous
+because \(v_1\) stays positive. Uniqueness of Fourier transforms of finite measures gives
+\(u\in\mathcal H_{\ac}(H)\).
+
+\section{Exclusion of the conventional channels}\label{sec:9}
+
+Consider a channel with a bound pair. Its comparison state is uniformly tight in the internal pair
+separation for any finite sum of products of internal eigenstates with external packets. This
+follows by cutting off the tails of the fixed eigenfunctions and using unitarity of external
+propagation. Norm approximation extends tightness to arbitrary channel data, including a countable
+sum of levels. In \eqref{eq:2} all three pair separations go to infinity, two linearly and one like
+\(t^{1/\tau}\). Thus the scalar product with such a comparison state tends to zero.
+
+For complete breakup it suffices that the comparison dynamics has the usual free asymptotic
+velocities. For clarity, a momentum modifier \(e^{-i S(t,P)}\) with \(t^{-1}\nabla_P S\to2P\)
+locally uniformly off the collision planes in the coordinates of \eqref{eq:4} has this property. In
+momentum space the characteristic function of position divided by \(t\) is computed by translation
+of the packet by a fixed vector divided by \(t\). The phase difference tends to the corresponding
+linear functional of \(2P\). This proves weak convergence of the position laws for smooth packets
+with compact support away from the planes, and then for all \(L^2\) data by density. In particular
+the limiting law of \(Y/t\) assigns zero mass to the origin. For any fixed \(\epsilon>0\),
+\eqref{eq:2} puts our state in \(|Y|/t\le\epsilon\) up to vanishing error. Taking the upper limit of
+the overlap and then \(\epsilon\downarrow0\) proves orthogonality. The same conclusion holds if the
+comparison state is changed by a term tending to zero in norm.
+
+If a channel wave operator exists, its range vectors have these comparison asymptotics by the
+definition of a strong wave-operator limit. The same argument applies directly to a putative
+decomposition of \(u\) into channel asymptotes. Since the vector in \eqref{eq:35} has norm one and
+belongs to \(\mathcal H_{\ac}(H)\), the conventional family cannot be asymptotically complete.
+Complex conjugation reverses time for the real Hamiltonian. It remains to identify the spectral
+extent of the missing states and to arrange existence of the comparison limits.
+
+\section{The reducing subspace and the exact decay orders}\label{sec:10}
+
+The construction on a fixed velocity ball gives an isometric copy of \(L^2(I)\) reducing the
+physical Hamiltonian. In fact \eqref{eq:32} and \eqref{eq:35} define a linear map \(\Omega g\) on
+smooth compactly supported profiles. None of the potentials, sign choices or phases depends on the
+choice of \(g\). By \eqref{eq:29} this map is isometric, so extends by density. Equation
+\eqref{eq:36}, followed by \eqref{eq:35} at \(t+r\) and \(t\), gives
+\[
+ e^{-irH}\Omega g=\Omega\left(e^{-ir|v|^2/4}g\right) \qquad(r\in\mathbb R).
+\]
+The range is therefore reducing, and the whole range is orthogonal to the outgoing channels. One can
+equally use the ball \(v_0I\) about \(v_0 e_1\) with any fixed \(v_0>0\), keeping \eqref{eq:4}
+unchanged. Replace the time unit \(T_n\) by \(T_n/v_0\), so \(f=(s v_1/v_0)^{-1-\nu}\) and both
+\(L,D\) acquire the constant factor \(1/v_0\). Constants and the first stage may depend on \(v_0\).
+We require no uniformity as \(v_0\) tends to zero or infinity.
+
+Denote the resulting isometry by \(\Omega_{v_0}\) and set
+\[
+ \mathcal K_+=\overline{\operatorname{span}}\{
+ \Ran\Omega_{v_0}: v_0\in\mathbb Q,\ v_0>0\}.
+\]
+This closed span is invariant under the full unitary group, lies in \(\mathcal H_{\ac}(H)\) and is
+orthogonal to every outgoing channel. Given an open positive interval \(J\), choose \(v_0\) rational
+with \(v_0^2/4\in J\). A nonzero smooth profile supported near \(v_0 e_1\) with \(|v|^2/4\in J\)
+maps into \(\mathbf{1}_J(H)\mathcal K_+\). The ranges for overlapping velocity balls need not be
+orthogonal. Complex conjugation gives \(\mathcal K_-\).
+
+On the central well intervals along the axis, the potential is negative with magnitude comparable to
+\(R_j^{-\alpha}\) since the added \(w\) is smaller. Hence the internal potential does not satisfy
+\eqref{eq:1} with any exponent larger than \(\alpha\). The axial formula for \(U\) gives its exact
+order \(\nu\) as well.
+
+The internal Hamiltonian has infinitely many negative levels. Indeed, take disjoint balls of radius
+\(\epsilon R_j\) inside the middle wells and the cone, centred on the axis. A fixed normalized test
+function translated and dilated unitarily to each ball has kinetic energy \(O(R_j^{-2})\), and the
+transverse potential there is \(O(R_j^{2-2\ell})\). Both are \(o(R_j^{-\alpha})\). The quadratic
+form is therefore negative on spans of arbitrarily many such functions. Decay of the bounded
+potential gives relative compactness with respect to the free Laplacian by local compactness and
+truncation, so the essential spectrum starts at zero. The perturbation below preserves this
+argument.
+
+\section{Ensuring that the comparison operators exist}\label{sec:11}
+
+The existence of modified comparisons on regular internal point subspaces is part of the general
+theory \cite[Theorems~6.10.1 and~6.15.3]{DG}. We give a direct argument for our potentials,
+including the choice of phases, to show that the missing subspace persists when every bound level is
+included. Write \(\beta=\min(\alpha,\nu)\).
+
+\subsection{Removing zero eigenstates without affecting the construction}
+
+To each of the two nonzero pair potentials separately we may add a fixed multiple in \((0,1)\) of
+\(B(q)=\exp(-|q|^2)\). For a given pair only countably many multiples can give a zero eigenstate.
+Indeed, if \(f_i,f_j\) are normalized zero eigenvectors for distinct coupling constants, subtracting
+their two eigenvalue equations in the mixed pairing gives \(\langle f_i,B f_j\rangle=0\). The
+nonzero vectors \(B^{1/2} f_i\) are mutually orthogonal in a separable Hilbert space. Choose two
+constants outside the respective exceptional sets. The free pair already has no eigenstate at zero.
+Both additions obey \eqref{eq:1} and their products with \eqref{eq:32} have integrable norms, since
+\(y\ge cR,\ X_1+y/2\ge c t\) on the support. Thus \eqref{eq:33}--\eqref{eq:36}, the exclusions in
+Section~\ref{sec:9} and the conclusions of Section~\ref{sec:10} hold for the perturbed Hamiltonian,
+with the limit in \eqref{eq:35} taken using that Hamiltonian. No retuning of wells is needed.
+
+\subsection{Moments of the remaining pair eigenvectors}
+
+In mass-scaled coordinates a pair Hamiltonian has the form \(h_p=-\Delta+V_p\). If
+\(h_p\phi=E\phi,\ E\ne0\), put
+\[
+ w_M(x)=\langle x\rangle^k(1+|x|^2/M^2)^{-k/2},\quad
+ b_M=w_M^2,\quad A_M=x b_M,\qquad M\ge1,\quad k\ge1 .
+\]
+Here \(k\) can be any positive integer. The radial function \(b_M\) is nondecreasing and
+\(|\partial^j b_M|\le C_j b_M\langle x\rangle^{-j}\) uniformly in \(M\). Hence the derivative matrix
+\(A_M'\ge b_M I\). The virial identity obtained by testing the equation against
+\(A_M\cdot\nabla\phi+\tfrac12(\operatorname{div}A_M)\phi\) is
+\[
+ 2\int \nabla\bar\phi\cdot A_M'\nabla\phi
+   =\int\left(\tfrac12\Delta\operatorname{div} A_M
+                    +A_M\cdot\nabla V_p\right)|\phi|^2.
+\]
+For fixed \(M\) first truncate the vector field by a smooth cutoff in \(x/L\) and let
+\(L\to\infty\). The derivative matrix, third derivatives and potential term are bounded uniformly in
+\(L\) at fixed \(M\), so dominated convergence applies. The weighted energy identity is
+\[
+ E\int b_M|\phi|^2=\int b_M|\nabla\phi|^2
+             +\int (b_M V_p-\tfrac12\Delta b_M)|\phi|^2 .
+\]
+Together these give
+\[
+ |E|\int b_M|\phi|^2\le C_k\int b_M
+   (\langle x\rangle^{-2}+|V_p|+|x|\,|\nabla V_p|)|\phi|^2 .
+\]
+The factor in parentheses tends to zero. Absorb the exterior into the left side and let
+\(M\to\infty\). This gives every polynomial moment. The argument requires no uniformity over
+eigenvalues.
+
+\subsection{Modified comparison packets}
+
+For a bound pair, use orthogonal mass-scaled Jacobi coordinates \((x,r)\) with \(x\) external and
+\(r\) internal, giving \(H=-\Delta_x+h_p+I(x,r)\). For complete breakup let \(x=(X,Y)\), omit
+\(r,h_p\), and let \(I\) be the sum of all pair terms. In either case set \(J(x)=I(x,0)\), omitting
+the second argument in breakup. It is a sum of pair potentials evaluated at linear maps of \(x\).
+Work first with external Fourier data \(f\) smooth and compactly supported away from the finite
+union of collision planes in momentum space. These are the kernels of the relative-position maps for
+intercluster pairs. Use a compact neighbourhood of the support still away from them.
+
+Choose \(0<\nu_0<\min(\beta,1)\) with \(1/\nu_0\) nonintegral, and let \(N\) be the first integer
+with \((N+1)\nu_0>1\). For example one can take \(\nu_0=1/(N+1/2)\) for any integer \(N>1/\beta\).
+Form the real phases
+\[
+ S_0(t,p)=t|p|^2,\qquad
+ S_{j+1}(t,p)=t|p|^2+\int_1^t J(\nabla_p S_j(s,p))\,ds .
+\]
+In each fixed \(C^k\) norm on the chosen neighbourhood,
+\begin{equation}\label{eq:37}
+ S_j-S_{j-1}=O(t^{1-j\nu_0})\quad (1\le j\le N),\qquad
+ \partial_t S_N-|p|^2-J(\nabla S_N)=O(t^{-(N+1)\nu_0}).
+\end{equation}
+Indeed \(J(tu)\) and all fixed \(u\)-derivatives are \(O(t^{-\beta})\) near \(u=2p\) there. Starting
+at \(S_0\), the scaled gradients stay \(2p+O(t^{-\nu_0})\). Taking a difference of \(J(tu)\) at two
+such arguments gains the corresponding scaled gradient difference, also after differentiating by the
+chain rule. Integrating gives the next bound since \(j\nu_0<1\) through step \(N\). One more
+difference without integration proves the residual bound. The bounded initial time intervals cost a
+constant. The induction for all fixed orders permits the extra derivative in the gradient.
+
+Let \(m_x=\dim x\), let \(\mathcal F\) be the unitary Fourier transform in \(x\), and put
+\(U_f(t)=\mathcal F^{-1}(e^{-iS_N(t,\cdot)}f)\). We give details of the spatial replacement needed
+for Cook convergence,
+\begin{equation}\label{eq:38}
+ \left\|J(x)U_f(t)-\mathcal F^{-1}
+       (e^{-iS_N}J(\nabla S_N)f)\right\|_2=O(t^{-1-\beta}).
+\end{equation}
+In the Fourier integral set \(v=x/t,\ b=\nabla S_N/t\). Take a smooth cutoff to \(|v-b|<\epsilon\),
+equal to one on the half-size set, with \(\epsilon\) small enough to avoid collisions on each
+segment from \(b\) to \(v\). On its complement integrate repeatedly by parts in \(p\) using the
+phase gradient \(t(v-b)\). All amplitude derivatives in \(p\) are bounded uniformly and the result
+is \(O_M(t^{-M}\langle v\rangle^{-M})\) for arbitrary \(M\). This is negligible in \(L^2_x\) as
+well. On the cutoff,
+\[
+ J(tv)-J(tb)=(v-b)\cdot\int_0^1 \nabla_u[J(tu)]_{u=b+\theta(v-b)}\,d\theta.
+\]
+The coefficient and all its fixed \(p\)-derivatives are \(O(t^{-\beta})\). Move \(v-b\) to a
+derivative of the exponential and integrate by parts once. The remaining amplitude is compactly
+supported in \(p\) with all fixed \(p\)-derivatives \(O(t^{-1-\beta})\), uniformly in \(x\). To see
+the \(L^2\) bound without a volume loss, expand this amplitude in a Fourier series on a fixed
+momentum cube containing its support in the interior. The supremum in \(x\) of the coefficient of
+index \(n\) is \(O_M(t^{-1-\beta}\langle n\rangle^{-M})\). For each term the inverse Fourier
+transform of the cube indicator times the phase and the Fourier mode has constant \(L^2\) norm by
+Plancherel. Sum the bounds with \(M>m_x\). This proves \eqref{eq:38}.
+
+For a bound pair take the comparison state \(e^{-itE}\phi(r)U_f(t,x)\). The mass of \(U_f\) outside
+a fixed compact velocity neighbourhood of \(2\operatorname{supp} f\) is rapidly decreasing, by the
+same nonstationary estimate. In that neighbourhood with \(|r|\le c t\) for sufficiently small \(c\),
+the difference \(I(x,r)-J(x)\) is \(O(t^{-1-\beta}|r|)\). On \(|r|>ct\), bounded potentials and the
+second moment \(\||r|^2\phi\|<\infty\) give an \(O(t^{-2})\) norm bound. By
+\eqref{eq:37}--\eqref{eq:38} the \(L^2\) norm of the full equation error is integrable, also for
+breakup with the internal factor omitted. Consequently the strong limits after applying \(e^{itH}\)
+exist on a dense set and extend isometrically. For each partition use the same phase for every
+orthonormal internal eigenvector. The ranges for different partitions are mutually orthogonal by
+tightness of the bound pair and linear separation of the other pairs on the dense data. The free
+asymptotic velocities follow from \eqref{eq:37}.
+For a fixed time shift \(s\), the recursion and the symbol estimates give
+\[
+ S_N(t+s,p)-S_N(t,p)=s|p|^2+O_s(t^{-\beta})
+\]
+on the support of the packet. Thus the limits intertwine the full group with the free external
+evolution times the internal eigenvalue phase, and their ranges are absolutely continuous. When
+\(\beta>1/2\), one may take \(1/2<\nu_0<\beta\) and \(N=1\). For smaller orders the existence
+assertion uses the iterated phase. Incoming phases can be taken as \(-S_N(-t,-p)\) for \(t\le-1\),
+by conjugation. Section~\ref{sec:9} excludes the entire resulting family. This completes the proof
+of Proposition~\ref{prop:orders} and hence of Theorem~\ref{thm:main}.
+
+\section{The critical exponent}\label{sec:12}
+
+For equal orders the two inequalities
+\[
+ \sigma<a=\tau(1+\mu)-1<\tau
+\]
+require \((\sigma+1)/(1+\mu)<\tau<1/\mu\), or \(\mu\sigma<1\). We now set \(\mu=\sqrt3-1\) and
+\(\sigma=1+\mu/2\), so \(\mu\sigma=1\). We first examine the two scale requirements without assuming
+a power law. We then give a separate dynamical obstruction for a driven internal equation.
+\setcounter{equation}{0}
+\renewcommand{\theequation}{\Alph{equation}}
+\renewcommand{\theHequation}{critical.\arabic{equation}}
+
+\subsection{Incompatible time and energy scales}
+
+For a transfer over distance comparable to \(R\) at time \(T\), the natural tilt splitting in the
+construction is \(D=RT^{-1-\mu}\). The two dimensionless parameters satisfy the exact identity
+\begin{equation}\label{eq:A}
+ \frac{(TD)^{1+\mu}}{(R^\sigma D)^\mu}
+       =R^{1-\mu\sigma}=1.
+\end{equation}
+Thus one cannot have both \(R^\sigma D\to0\) (small diagonal perturbation on the traversal scale)
+and \(TD\to\infty\) (large accumulated relative phase). In fact the first limit forces the second
+quantity to vanish. This applies to any sequence of radii and times. With a splitting \(D'=c(R,T)D\)
+for bounded \(0\le c\le C\), the undivided identity becomes \((TD')^{1+\mu}=c(R,T)(R^\sigma
+D')^\mu\), so a bounded reduction of the tilt leaves the obstruction in place.
+
+For the finite tridiagonal model one can also bypass any particular adiabatic estimate. For a
+normalized solution and a cut between \(j\) and \(j+1\), the derivative of the mass to its right has
+absolute value at most
+\[
+ 2|J_j|\,|u_j|\,|u_{j+1}|\le |J_j|.
+\]
+The same bound holds with vector entries and self-adjoint diagonal terms. If \(|J_j|\lesssim D\) and
+\(R^\sigma D\to0\), no interval of length \(O(T)\) can transfer a fixed amount of mass across that
+cut.
+
+\subsection{Convergence for the driven pair}
+
+There is a separate obstruction even without a discrete approximation, a small hopping hypothesis or
+a transfer schedule. It uses the slow passage through the top of each barrier.
+
+Let \(Y=(y,z)\in\mathbb R^d\). Suppose \(V\) is real and bounded and, for every sufficiently large
+dyadic \(R\), on both sides of the origin satisfies
+\begin{equation}\label{eq:B}
+ V(Y)\ge -C R^{-2\sigma}(|y|-R)^2
+ \qquad (0\le |y|-R\le \rho R),
+\end{equation}
+where \(0<\rho<1\) is fixed. This is satisfied by the barriers \eqref{eq:7} with arbitrary
+nonnegative heights, including after adding the nonnegative transverse potential and multiplying by
+a cutoff in \([0,1]\). No lower bound is required in the wells beyond boundedness.
+
+Consider
+\begin{equation}\label{eq:C}
+ \begin{gathered}
+ i\psi'(t)=H(t)\psi(t),\qquad
+ H(t)=H_0+W(t,Y),\qquad H_0=-\Delta_Y+V(Y),\\
+ |W|\le C t^{-1-\mu}|y|,\qquad |W_t|\le C t^{-2-\mu}|y|.
+ \end{gathered}
+\end{equation}
+Here \(W\) is real and continuously differentiable in time. This includes \(W=F(t)y\) for
+\(F(t)=(tv_1)^{-1-\mu}\) with \(v_1\) bounded away from zero on the positive axis. One may also
+integrate an auxiliary parameter in \(L^2\) provided the bounds are uniform and the equation
+contains no derivatives in that parameter.
+
+\begin{proposition}\label{prop:critical} Suppose \(\psi\) is a normalized strong solution for
+\(t\ge1\), continuously differentiable in \(L^2\), with values in \(H^2\cap D(y)\) and locally
+bounded \(\|y\psi(t)\|\). If
+\begin{equation}\label{eq:D}
+ \|H(t)\psi(t)\|\longrightarrow0,
+\end{equation}
+then \(\psi(t)\) converges in norm to a unit vector in \(\ker H_0\). In particular no such solution
+can escape to infinity. The norm condition \eqref{eq:D} is stronger than convergence of the signed
+energy expectation to zero.
+
+\end{proposition}
+\begin{proof}
+\emph{Preliminary bounds.} Write \(M(t)=\|y\psi(t)\|\). Since \(\|\psi'(t)\|\) is bounded, the
+energy form gives \(\|\nabla\psi(t)\|\le C(1+t^{-1-\mu}M(t))^{1/2}\). Truncating \(y\) by functions
+of Lipschitz constant one, differentiating their squared norms by \eqref{eq:C}, and passing to the
+limit gives
+\[
+ M(t)\le M(1)+2\int_1^t\|\partial_y\psi(s)\|\,ds.
+\]
+Thus \(M(t)\le Ct\), by comparison with a sufficiently large linear supersolution of
+\(m'=C(1+t^{-1-\mu}m)^{1/2}\).
+
+For fixed \(q>0\) let \(d_q(t)=\|\psi(t+q)-\psi(t)\|\). It tends to zero by \eqref{eq:D}. Subtract
+the two equations and use symmetry of \(H(t)\) on the common domain. The absolute value of the
+derivative of \(d_q\) is at most \(\|(W(t+q)-W(t))\psi(t+q)\|\) almost everywhere. For \(0<q\le1\)
+this is \(\le Cq t^{-1-\mu}\). Integrating from infinity, dividing by \(q\) and letting
+\(q\downarrow0\) gives
+\begin{equation}\label{eq:E}
+ \|\psi'(t)\|\le Ct^{-\mu}.
+\end{equation}
+
+\smallskip
+\noindent\emph{Logarithmic cutoffs at the barrier tops.} We prove that for any \(1/2<p<\mu\), with
+\(Y_*(t)=t^\mu/(\log t)^p\), and any \(N>0\),
+\begin{equation}\label{eq:F}
+ \int_{|y|\ge Y_*(t)} |y|\,|\psi(t,Y)|^2\,dY
+       \le C_N t^\mu(\log t)^{-N} \qquad (t\gg1).
+\end{equation}
+The same holds for any fixed positive multiple of this cutoff. This is a first-moment estimate.
+Merely bounding the probability in the tail would be insufficient for the next step.
+
+Set \(\gamma=\sigma/2+1/4\). We have \(\sigma-1/2<\gamma<1\). Fix an integer \(k\) to be chosen
+large. For each \(R\) put \(s=|y|-R\) and place \(k\) ordered transitions in \(R^\gamma<s<\rho R\).
+More precisely choose \(k\) disjoint closed subintervals of \((\gamma,1)\), with positive
+intervening gaps and in increasing order. On the \(i\)-th use a smooth increasing step \(\chi_i\)
+from 0 to 1 in \(\log s/\log R\), extended by constants outside. All constants may depend on \(k\).
+Each derivative has magnitude at most \(C_k/(s\log R)\) on its transition. Set
+\[
+ P_i(t)=\int\chi_i|\psi(t)|^2,\qquad P_0=1 .
+\]
+Take a smooth weight \(b_i\) equal to \(1/s\) on the transition and zero outside a slightly larger
+interval in the logarithmic coordinate, still where \(\chi_{i-1}=1\) for \(i>1\). We can take
+\(|b_i|\le C/s,\ |b_i'|\le C/s^2\). Here all these weights vanish near \(y=0\).
+
+Use \eqref{eq:C} and integration by parts,
+\[
+ \|\nabla(b_i\psi)\|^2
+  =\operatorname{Re}\langle b_i^2\psi,H(t)\psi\rangle
+   +\|b_i'\psi\|^2-\int(V+W)b_i^2|\psi|^2 .
+\]
+By \eqref{eq:B}, \eqref{eq:C}, \eqref{eq:E}, and \(|y|\le(1+\rho)R\) on the support, this is at most
+\[
+ C_k\left[
+ R^{-2\gamma} t^{-\mu}P_{i-1}^{1/2}
+ +(R^{-4\gamma}+R^{-2\sigma}+R^{1-2\gamma}t^{-1-\mu})P_{i-1}
+ \right].
+\]
+The probability current gives
+\[
+ |P_i'(t)|\le
+ \frac{C_k}{\log R}P_{i-1}^{1/2}
+    \left(\|\nabla(b_i\psi)\|+\|b_i'\psi\|\right).
+\]
+In particular with \(Q_i(t)=\sup_{1\le r\le t}P_i(r)\), since the initial tail is \(O(R^{-2})\) and
+\(2\gamma>\sigma\), integration yields
+\begin{equation}\label{eq:G}
+ \begin{split}
+ Q_i&\le C_k\left(R^{-2}+A Q_{i-1}+B Q_{i-1}^{3/4}\right),\\
+ A&=\frac{tR^{-\sigma}+R^{1/2-\gamma}t^{(1-\mu)/2}}{\log R},\qquad
+ B=\frac{R^{-\gamma}t^{1-\mu/2}}{\log R}.
+ \end{split}
+\end{equation}
+
+For \(R\ge cY_*(t)\) define \(\eta=(tR^{-\sigma}/\log R)^{1/4}\). This tends to zero uniformly as
+\(t\to\infty\) since \(p\sigma<1\). Then \(A\le2\eta\) for large \(t\). For the second term in \(A\)
+divide by \(\eta\) and use \(1/2-\gamma+\sigma/4<0,\ (1-\mu)/2<1/4\). Young's inequality gives \(B
+x^{3/4}\le \eta x+C B^4\eta^{-3}\). Iterating \eqref{eq:G} from \(Q_0=1\) gives
+\begin{equation}\label{eq:H}
+ \Pr_t\{|y|\ge(1+\rho)R\}\le Q_k(t)
+ \le C_k(R^{-2}+B^4\eta^{-3}+\eta^k).
+\end{equation}
+For this iteration \(k\) is fixed first, and \(t\) can then be large enough that the geometric
+multiplier is below \(1/2\).
+
+Sum \eqref{eq:H} with weight \(R\) over dyadic \(R\) starting just below \(Y_*(t)/(1+\rho)\). This
+controls the first moment on the desired tail by dyadic decomposition. The first term costs
+\(O(1/Y_*)\). The second has
+\[
+ R B^4\eta^{-3}
+ =R^{1-4\gamma+3\sigma/4}\,t^{4-2\mu-3/4}(\log R)^{-13/4}.
+\]
+The exponent of \(R\) is \(-5\sigma/4\). The sum is therefore \(O_*(t^{2-2\mu})\), with logarithmic
+losses, and \(2-2\mu<\mu\). The third sum for \(k>4/\sigma\) is
+\[
+ O_k\left(Y_*(t)\,(\log t)^{-k(1-p\sigma)/4}\right).
+\]
+Choosing \(k\) large proves \eqref{eq:F}.
+
+\smallskip
+\noindent\emph{A second gain from two-time comparisons.} Put
+\[
+ D(t)=\sup_{r\ge t,\ 0\le q\le r}d_q(r),\qquad
+ X(s)=\|\mathbf 1_{|y|\le Y_*(s)}y\psi(s)\|.
+\]
+For each fixed \(q\), differentiate the squared distance, using \eqref{eq:C}. The common Hamiltonian
+drops out and the imaginary part is bounded by
+\[
+ 2|\operatorname{Im}\langle\psi(s),
+               (W(s+q)-W(s))\psi(s+q)\rangle|.
+\]
+On \(|y|\le Y_*(s)\) we can subtract \(\psi(s)\) from the second vector since the multiplier is
+real. On the complement use Cauchy--Schwarz with weight \(|y|\) and \eqref{eq:F} at \(s,s+q\). The
+two cutoff radii there are comparable when \(0\le q\le r\le s\). Integration using \(d_q(\infty)=0\)
+yields
+\begin{equation}\label{eq:I}
+ d_q(r)^2\le C_N q\int_r^\infty s^{-2-\mu}
+     \left[X(s)D(t)+s^\mu(\log s)^{-N}\right]\,ds,\qquad r\ge t.
+\end{equation}
+The trivial bound \(X(s)\le Y_*(s)\) gives \(D(t)^2\le C(\log t)^{-p}D(t)+C_N(\log t)^{-N}\), hence
+\(D(t)=O((\log t)^{-p})\) by taking \(N>2p\).
+
+Compare \(\psi(s)\) with \(\psi(s_0)\) for \(s_0=s/(\log s)^4\). At most \(C\log\log s\) doublings
+and a final partial doubling give a norm difference \(O((\log s)^{-p}\log\log s)\). By \eqref{eq:F}
+the first absolute moment at \(s_0\) is \(O(s_0^\mu)\). Therefore
+\[
+ \begin{split}
+ X(s)&\le C Y_*(s)(\log s)^{-p}\log\log s
+                 + C\sqrt{Y_*(s)s_0^\mu}\\
+     &\le C s^\mu(\log s)^{-2p}\log\log s ,
+ \end{split}
+\]
+using \(p<\mu\). Insert this in \eqref{eq:I} and take \(N>4p\). The resulting quadratic inequality
+gives \(D(t)=O((\log t)^{-2p}\log\log t)\). Since \(2p>1\), \(\sum_j D(2^j)<\infty\). The state is
+Cauchy on the entire time tail. Finally \(\|W(t)\psi(t)\|=O(t^{-\mu})\) by the ballistic bound, so
+\(\|H_0\psi(t)\|\to0\) by \eqref{eq:D}. Closedness of \(H_0\) puts the unit norm limit in its
+kernel. \end{proof}
+
+The barrier lower bound \eqref{eq:B} and the terminal norm condition \eqref{eq:D} are substantive
+restrictions. Moreover, the full autonomous equation in velocity coordinates retains
+\(t^{-2}\Delta_v\), which couples different velocities. Proposition~\ref{prop:critical} therefore
+leaves asymptotic completeness at \(\mu=\sqrt3-1\) undecided.
+\section*{Scope of the symbolic checks}
+The accompanying Python script checks selected algebraic identities and inequalities in the
+argument. These include signs of the scale margins, the orientation of the Green boundary terms, the
+oscillator and dilation identities, and powers in the critical cutoff estimates. The script takes
+the powers in the error bounds as inputs. The uniform estimates, domain arguments, limiting
+constructions and spectral conclusions are proved analytically.
+
+\section*{Author contributions and use of AI}
+The authors used the AI research tools Antigravity and Codex to assist with mathematical exploration, symbolic and numerical verification scripts, and manuscript preparation. All mathematical statements, proofs, and conclusions were verified and are taken responsibility for by the authors.
+
+\begin{thebibliography}{9}
+\bibitem{D93}
+J.~Dereziński,
+\href{https://annals.math.princeton.edu/1993/138-2/p03}{Asymptotic completeness of long-range \(N\)-body quantum systems},
+\emph{Ann. of Math.} (2) \textbf{138} (1993), no.~2, 427--476.
+
+\bibitem{DG}
+J.~Dereziński and C.~Gérard,
+\href{https://users.fuw.edu.pl/~derezins/bookn.pdf}{\emph{Scattering Theory of Classical and Quantum \(N\)-Particle Systems}},
+Texts and Monographs in Physics, Springer-Verlag, Berlin, 1997.
+
+\bibitem{Enss}
+V.~Enss,
+\href{https://www.numdam.org/item/10.5802/jedp.361.pdf}{Long-range scattering of two- and three-body quantum systems},
+\emph{Journées Équations aux dérivées partielles} (1989),
+\href{https://doi.org/10.5802/jedp.361}{doi:10.5802/jedp.361}.
+
+\bibitem{Y96}
+D.~R.~Yafaev,
+\href{https://doi.org/10.1215/S0012-7094-96-08223-X}{New channels of scattering for three-body quantum systems with long-range potentials},
+\emph{Duke Math. J.} \textbf{82} (1996), no.~3, 553--584.
+
+\bibitem{Y98}
+D.~Yafaev,
+\href{https://ems.press/content/book-chapter-files/27223}{Scattering theory: Some old and new problems},
+in \emph{Proceedings of the International Congress of Mathematicians} (Berlin, 1998),
+vol.~III, \emph{Doc. Math.} Extra Vol. (1998), 87--96.
+\end{thebibliography}
+\end{document}

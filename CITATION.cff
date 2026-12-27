@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Please cite this software when using the symbolic checks. For the mathematical results, cite the accompanying manuscript."
+type: software
+title: "Successive tunnelling and incompleteness in long-range three-body scattering"
+version: "1.0.0"
+date-released: 2026-12-27
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+identifiers:
+  - type: other
+    value: long-range-three-body-scattering-yafaev-problem-9
+    description: "Package short name"
+abstract: >-
+  Exact symbolic checks for selected scale inequalities, boundary identities,
+  oscillator corrections and error exponents in the accompanying proof of
+  incompleteness for long-range three-body scattering.
+keywords:
+  - mathematical scattering theory
+  - three-body problem
+  - asymptotic completeness
+  - long-range potentials
+  - symbolic verification
